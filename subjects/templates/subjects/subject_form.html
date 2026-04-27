@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+{% block title %}{% if form.instance.pk %}Edit Subject{% else %}Add Subject{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if form.instance.pk %}Edit Subject{% else %}Add Subject{% endif %}</h1>
+<form method="post">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="{% url 'subject_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

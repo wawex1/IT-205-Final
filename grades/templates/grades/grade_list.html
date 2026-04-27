@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+{% block title %}Manage Grades by Subject{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Manage Grades</h1>
+    <p class="text-muted">Click on a subject to view and edit student grades</p>
+    
+    {% if page_obj %}
+        <div class="row">
+            {% for subject in page_obj %}
+                <div class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ subject.name }}</h5>
+                            <p class="card-text">
+                                <small class="text-muted">
+                                    <strong>Code:</strong> {{ subject.code }}<br>
+                                    <strong>Department:</strong> {{ subject.department }}<br>
+                                    <strong>Credits:</strong> {{ subject.credits }}
+                                </small>
+                            </p>
+                            <a href="{% url 'subject_students' subject.pk %}" class="btn btn-primary">View Enrolled Students</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="mt-4">
+            {% if page_obj.has_other_pages %}
+            <nav aria-label="Subject list pagination">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1">&laquo; First</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                    </li>
+                    {% endif %}
+                    <li class="page-item disabled">
+                        <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                    </li>
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <p>No subjects with enrolled students yet. <a href="{% url 'subject_list' %}">Start enrolling students in subjects</a>.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

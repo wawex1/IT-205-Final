@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+{% block title %}Edit Grade Record{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2>Edit Grade Record</h2>
+            
+            {% if grade %}
+            <div class="card mb-4">
+                <div class="card-body">
+                    <p><strong>Student:</strong> {{ grade.student.first_name }} {{ grade.student.last_name }}</p>
+                    <p><strong>Email:</strong> {{ grade.student.email }}</p>
+                    <p><strong>Subject:</strong> {{ grade.subject.name }} ({{ grade.subject.code }})</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <form method="post" class="card p-4">
+                {% csrf_token %}
+                {% bootstrap_form form %}
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Save Grade</button>
+                    {% if grade %}
+                    <a href="{% url 'subject_students' grade.subject.pk %}" class="btn btn-secondary">Cancel</a>
+                    {% else %}
+                    <a href="{% url 'grade_list' %}" class="btn btn-secondary">Cancel</a>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
